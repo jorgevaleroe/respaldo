@@ -9,6 +9,6 @@ jobs:
   test:
     runs-on: macos-26
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       # La prueba de más de 4 GB necesita unos 21 GB libres, más de lo que tiene el runner.
       - run: swift test --skip testFileOverFourGigabytesEncrypted

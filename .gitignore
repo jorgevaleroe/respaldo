@@ -1,0 +1,9 @@
+.DS_Store
+.build/
+build/
+*.xcodeproj
+.swiftpm/
+
+# Notas privadas: no se publican
+docs/como-lo-hicimos.md
+docs/pendiente.md

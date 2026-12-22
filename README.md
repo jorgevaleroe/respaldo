@@ -3,26 +3,43 @@
 <h1 align="center">Respaldo</h1>
 <p align="center"><b>English</b> · <a href="README.es.md">Español</a></p>
 
-Classic backups for macOS: dated snapshots (not sync) of the folders you choose, stored in iCloud Drive, on a disk
-or on a NAS, with optional encryption. Native Swift app, nothing else to install.
+<p align="center"><b>Backups for your Mac, verified and encrypted, on your own iCloud or disk.</b></p>
+
+<p align="center"><a href="https://github.com/jorgevaleroe/respaldo/actions/workflows/ci.yml"><img src="https://github.com/jorgevaleroe/respaldo/actions/workflows/ci.yml/badge.svg" alt="Tests"></a> <a href="https://github.com/jorgevaleroe/respaldo/releases/latest"><img src="https://img.shields.io/github/v/release/jorgevaleroe/respaldo" alt="Release"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="GPL-3.0"></a></p>
+
+<p align="center"><a href="https://github.com/jorgevaleroe/respaldo/releases/latest/download/Respaldo.zip"><b>⬇ Download for macOS 15+</b></a></p>
+
+<p align="center"><img src="docs/img/panel-menu.png" alt="Main panel with three protected folders" width="440"></p>
 
 *“Respaldo” is Spanish for “backup”. The app's interface is currently **in Spanish only**.*
 
-<p align="center"><img src="docs/img/panel-menu.png" alt="Respaldo main panel (Spanish interface)" width="440"></p>
+> **Work in progress.** The engine has automated tests, but not every screen has been thoroughly tried. Don't make it
+> your only copy of your data, and check now and then that you can restore.
 
-> **Version 0.2.2, work in progress.** The engine has automated tests, but not every screen has been thoroughly
-> tried. Don't make it your only copy of your data, and check now and then that you can restore.
+## Why Respaldo
+
+- **Backup, not sync.** Dated snapshots: deleting a file today doesn't delete it from yesterday's backup.
+- **Verified.** Every backup is read back and checked file by file (SHA-256) before it counts.
+- **Yours.** No account and no server of ours. It writes to your iCloud Drive, disk or NAS.
+- **Careful.** Your folders are only read. Backups are never overwritten.
+
+## See it
+
+*Screens captured from the app with sample data.*
+
+| 1. Choose what to protect | 2. Watch it work | 3. Get files back |
+|:---:|:---:|:---:|
+| <img src="docs/img/asistente.png" alt="Setup assistant" width="260"> | <img src="docs/img/progreso.png" alt="Backup in progress" width="260"> | <img src="docs/img/restaurar.png" alt="Restore window" width="260"> |
 
 ## Features
 
 - One full backup, then incrementals (only what changed).
-- Every backup is verified (SHA-256 per file) before it counts.
 - AES-256-GCM encryption with a password and a recovery key.
-- Restore any point in time, always into a new folder.
+- Restore any point in time, or just the files you search for, always into a new folder.
 - Optional replica to a second destination.
 - Scheduling, pause on battery or limited network, weekly restore test.
-- Never modifies your source folders or overwrites backups. At the destination it only removes its own old
-  `.partial` leftovers and, in iCloud Drive, frees local space for backups already uploaded (they stay in iCloud).
+- At the destination it only removes its own old `.partial` leftovers and, in iCloud Drive, frees local space for
+  backups already uploaded (they stay in iCloud).
 
 ## What is not copied
 
@@ -53,6 +70,13 @@ swift test      # tests (some mount temporary disk images)
 ## Important
 
 If you lose both the password **and** the recovery key, encrypted backups cannot be recovered.
+
+## Feedback and contributing
+
+- **Something broke?** [Report a bug](../../issues/new?template=bug.yml).
+- **Missing something?** [Suggest an idea](../../issues/new?template=idea.yml).
+- **A question?** Ask in [Discussions](../../discussions).
+- **Want to send code?** Read [CONTRIBUTING](CONTRIBUTING.md). English or Spanish, both are welcome.
 
 ## License
 

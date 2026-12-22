@@ -1,0 +1,15 @@
+name: Bug / Fallo
+description: Something doesn't work · Algo no funciona
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Please don't paste passwords, recovery keys or private file names. · No pegues contraseñas, claves de recuperación ni nombres de archivos privados."
+  - type: textarea
+    attributes: {label: "What happened? · ¿Qué ha pasado?"}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: "Steps to reproduce · Pasos para repetirlo"}
+  - type: input
+    attributes: {label: "macOS and Respaldo version · Versión de macOS y de Respaldo"}
+    validations: {required: true}

@@ -82,3 +82,5 @@ Si pierdes la contraseña **y** la clave de recuperación, las copias cifradas n
 [GPL-3.0](LICENSE) © 2026 jorgevaleroe. Sin ninguna garantía.
 
 Incluye [zstd](https://github.com/facebook/zstd) 1.5.7, de Meta Platforms, bajo [licencia BSD](Sources/CZstd/LICENSE).
+
+[CHANGELOG](CHANGELOG.md)

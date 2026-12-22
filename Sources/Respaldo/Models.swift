@@ -112,6 +112,27 @@ enum Frequency: String, Codable, CaseIterable, Identifiable {
     var usesTimeOfDay: Bool { interval == nil }
 }
 
+extension AppSettings {
+    /// Dos rutas cuyo nombre da la misma clave irían a la misma carpeta del destino (el disco no distingue mayúsculas).
+    static func folderKey(_ name: String) -> String {
+        name.replacingOccurrences(of: "/", with: "-").precomposedStringWithCanonicalMapping.lowercased()
+    }
+
+    /// `base`, o `base 2`, `base 3`… si ya hay otra ruta con ese nombre.
+    func uniqueRouteName(_ base: String) -> String {
+        let taken = Set(routes.map { Self.folderKey($0.name) })
+        var name = base, n = 2
+        while taken.contains(Self.folderKey(name)) { name = "\(base) \(n)"; n += 1 }
+        return name
+    }
+
+    /// true si una ruta ANTERIOR de la lista ya usa su carpeta: la primera sigue copiando y esta no.
+    func sharesFolderWithEarlierRoute(_ id: UUID) -> Bool {
+        guard let i = routes.firstIndex(where: { $0.id == id }) else { return false }
+        return routes[..<i].contains { Self.folderKey($0.name) == Self.folderKey(routes[i].name) }
+    }
+}
+
 struct AppSettings: Codable {
     var routes: [BackupRoute] = []
     /// nil = iCloud Drive/Respaldo

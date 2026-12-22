@@ -83,3 +83,5 @@ If you lose both the password **and** the recovery key, encrypted backups cannot
 [GPL-3.0](LICENSE) © 2026 jorgevaleroe. No warranty of any kind.
 
 Includes [zstd](https://github.com/facebook/zstd) 1.5.7 by Meta Platforms, under the [BSD license](Sources/CZstd/LICENSE).
+
+[CHANGELOG](CHANGELOG.md)

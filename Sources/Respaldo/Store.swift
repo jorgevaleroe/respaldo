@@ -99,7 +99,7 @@ final class Store: ObservableObject {
 
     func addRoute(url: URL) {
         guard !settings.routes.contains(where: { $0.sourcePath == url.path }) else { return }
-        var r = BackupRoute(name: url.lastPathComponent, sourcePath: url.path)
+        var r = BackupRoute(name: settings.uniqueRouteName(url.lastPathComponent), sourcePath: url.path)
         r.encrypt = hasPassword
         settings.routes.append(r)
     }
@@ -268,6 +268,15 @@ final class Store: ObservableObject {
             guard let route = binding(for: id) else { continue }
             guard destinationReady else {
                 finish(id, BackupResult(outcome: .failed, message: "Destino no disponible (¿iCloud Drive desactivado?)"), reason: nil)
+                continue
+            }
+            if settings.sharesFolderWithEarlierRoute(id) {
+                finish(id, BackupResult(outcome: .failed, message: "Otra carpeta ya se llama «\(route.name)»: cambia el nombre en Ajustes → Rutas"), reason: nil)
+                continue
+            }
+            // Sin la clave de recuperación la copia solo se abriría con la contraseña: mejor no hacerla y decirlo.
+            if route.encrypt && (password ?? "").isEmpty == false && (recovery ?? "").isEmpty {
+                finish(id, BackupResult(outcome: .failed, message: "No se pudo leer la clave de recuperación del Llavero. Permite el acceso; si la clave no existe, vuelve a poner la contraseña en Ajustes → General"), reason: nil)
                 continue
             }
             let control = RunControl()

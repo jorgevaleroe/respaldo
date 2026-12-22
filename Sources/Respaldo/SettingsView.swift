@@ -82,6 +82,10 @@ private struct RouteEditor: View {
         Form {
             Section {
                 TextField("Nombre", text: $route.name)
+                if store.settings.sharesFolderWithEarlierRoute(route.id) {
+                    Text("Otra carpeta ya usa este nombre: cámbialo o esta no se copiará.")
+                        .font(.caption).foregroundStyle(.orange)
+                }
                 LabeledContent("Origen") {
                     Text(route.sourcePath).font(.caption).textSelection(.enabled).lineLimit(2)
                 }

@@ -61,6 +61,35 @@ final class RestoreTests: XCTestCase {
         XCTAssertEqual(read(restored.folder, "src/a.txt"), "cuatro, aún bastante más largo")
     }
 
+    func testRecoveryKeyAppearingLaterStartsANewFullBackup() async throws {
+        var route = BackupRoute(name: "Proyecto", sourcePath: src.path)
+        route.encrypt = true
+        try write("src/a.txt", "uno")
+        try write("src/fijo.txt", String(repeating: "x", count: 4096))
+        _ = await backup(route, password: "primera-1234")
+
+        try write("src/a.txt", "dos, más largo")
+        let key = RecoveryKey.generate()
+        let second = await backup(route, password: "primera-1234", recovery: key)
+        XCTAssertEqual(second.kind, .full)
+        let latest = try XCTUnwrap(RestoreService.points(in: routeDir, name: "Proyecto").first)
+        XCTAssertNoThrow(try chain(latest, secret: .recoveryKey(key)))
+    }
+
+    // MARK: Nombres de ruta
+
+    func testRoutesNeverShareADestinationFolder() {
+        var s = AppSettings()
+        s.routes.append(BackupRoute(name: s.uniqueRouteName("Fotos"), sourcePath: "/a/Fotos"))
+        s.routes.append(BackupRoute(name: s.uniqueRouteName("fotos"), sourcePath: "/b/fotos"))
+        XCTAssertEqual(s.routes.map(\.name), ["Fotos", "fotos 2"])
+        XCTAssertFalse(s.sharesFolderWithEarlierRoute(s.routes[1].id))
+
+        s.routes[1].name = "FOTOS"   // renombrada a mano en Ajustes
+        XCTAssertFalse(s.sharesFolderWithEarlierRoute(s.routes[0].id), "la primera sigue copiando")
+        XCTAssertTrue(s.sharesFolderWithEarlierRoute(s.routes[1].id))
+    }
+
     // MARK: Clave de recuperación
 
     func testRecoveryKeyFormatAndRoundTrip() throws {

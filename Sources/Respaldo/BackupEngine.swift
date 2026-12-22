@@ -114,7 +114,8 @@ enum BackupEngine {
         if let s = state, options.incremental,
            Date().timeIntervalSince(s.fullDate) < Double(options.fullEveryDays) * 86_400,
            s.incCount < options.maxIncrementals,
-           sameProtection(s.lastID, routeDir, safeName, password: route.encrypt ? password : nil) {
+           sameProtection(s.lastID, routeDir, safeName, password: route.encrypt ? password : nil,
+                          recoveryKey: recoveryKey) {
             kind = .incremental
         }
 
@@ -383,11 +384,14 @@ enum BackupEngine {
 
     /// Una cadena se abre entera con un solo secreto: si se activa o quita el cifrado, o cambia la contraseña,
     /// no se puede encadenar sobre la copia anterior y hay que hacer una completa.
-    private static func sameProtection(_ id: String, _ dir: URL, _ name: String, password: String?) -> Bool {
+    private static func sameProtection(_ id: String, _ dir: URL, _ name: String, password: String?, recoveryKey: String?) -> Bool {
         let plain = dir.appendingPathComponent("\(name)_\(id).manifest.json")
         let encrypted = URL(fileURLWithPath: plain.path + ".enc")
         guard let password else { return FileManager.default.fileExists(atPath: plain.path) }
-        return (try? Crypto.canUnlock(input: encrypted, secret: .password(password))) == true
+        guard (try? Crypto.canUnlock(input: encrypted, secret: .password(password))) == true else { return false }
+        // Si hay clave de recuperación, también tiene que abrir lo anterior; si no, completa nueva.
+        guard let recoveryKey else { return true }
+        return (try? Crypto.canUnlock(input: encrypted, secret: .recoveryKey(recoveryKey))) == true
     }
 
     /// Todos los archivos de la cadena siguen en el destino (si el estado es de una versión anterior, solo se mira el último manifiesto).

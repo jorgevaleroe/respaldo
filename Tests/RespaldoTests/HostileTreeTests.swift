@@ -77,10 +77,12 @@ final class HostileTreeTests: XCTestCase {
         return (must, missingOK)
     }
 
+    private let recoveryKey = RecoveryKey.generate()   // como en la app: la misma en todas las copias
+
     private func backup(_ route: BackupRoute, password: String?) async -> BackupResult {
         var o = BackupEngine.Options(); o.force = true
         return await BackupEngine.run(route: route, source: src, destinationRoot: dest, password: password,
-                                      recoveryKey: password == nil ? nil : RecoveryKey.generate(), stateDir: state, options: o)
+                                      recoveryKey: password == nil ? nil : recoveryKey, stateDir: state, options: o)
     }
 
     private var routeDir: URL { dest.appendingPathComponent("Proyecto") }

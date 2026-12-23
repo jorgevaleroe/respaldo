@@ -60,6 +60,7 @@ enum RestoreService {
 
     static func loadManifest(_ point: RestorePoint, secret: Secret?) throws -> Manifest {
         var url = point.manifestURL
+        try CloudDownload.ensureLocal(url)   // macOS también puede haber quitado los manifiestos de local
         var temp: URL?
         defer { if let temp { try? FileManager.default.removeItem(at: temp.deletingLastPathComponent()) } }
         if point.encrypted {
@@ -135,6 +136,8 @@ enum RestoreService {
             byArchive[a, default: (m, [])].1.append(p)
         }
 
+        try CloudDownload.checkSpace(for: byArchive.keys.map { chain.dir.appendingPathComponent($0) })
+
         let folder = uniqueFolder(in: parent, name: "Respaldo restaurado \(target.routeName) \(target.id)".replacingOccurrences(of: "/", with: "-"))
         try fm.createDirectory(at: folder, withIntermediateDirectories: true)
 
@@ -152,6 +155,7 @@ enum RestoreService {
             guard fm.fileExists(atPath: src.path) else { throw RestoreError.missingArchive(archiveName) }
             let encrypted = archiveName.hasSuffix(".enc")
             if encrypted && secret == nil { throw RestoreError.needsSecret }
+            try CloudDownload.ensureLocal(src)
 
             if archiveName.hasSuffix(".tar.zst") || archiveName.hasSuffix(".tar.zst.enc") {
                 let base = done
@@ -234,6 +238,7 @@ enum RestoreService {
             } catch {
                 let detail = extractor.abort()
                 if error is Crypto.CryptoError { throw error }
+                if CloudDownload.isTimeout(error) { throw CloudDownload.DownloadError.timedOut(src.lastPathComponent) }
                 throw RestoreError.unzipFailed(detail ?? "la copia está dañada o incompleta (\(error.localizedDescription))")
             }
             // Si bsdtar no pudo crear algún archivo (nombre no válido en ese disco, permisos…) no se aborta: lo que falte

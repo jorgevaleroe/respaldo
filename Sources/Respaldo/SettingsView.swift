@@ -347,6 +347,7 @@ private struct GeneralTab: View {
         let target = out
         Task.detached {
             do {
+                try CloudDownload.ensureLocal(input)
                 try Crypto.decrypt(input: input, output: target, secret: secret)
                 await MainActor.run {
                     decryptMessage = "Descifrado en \(target.path)"

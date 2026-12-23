@@ -1,5 +1,15 @@
 # Changelog · Cambios
 
+## 0.2.4 · sin publicar
+
+**English**
+- Backups stored only in iCloud are now fully downloaded before being read. A slow download no longer makes restore or the weekly check fail as if the backup were damaged.
+- Clear messages when iCloud does not respond or there is not enough space to download the backup.
+
+**Español**
+- Las copias que solo están en iCloud se descargan enteras antes de leerlas. Una descarga lenta ya no hace fallar la restauración ni la prueba semanal como si la copia estuviera dañada.
+- Mensajes claros cuando iCloud no responde o no hay sitio para descargar la copia.
+
 ## 0.2.3 · 2026-12-22
 
 **English**

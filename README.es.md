@@ -52,8 +52,7 @@
 Necesitas **macOS 15 (Sequoia) o posterior**, en Apple Silicon o Intel.
 
 1. Descarga `Respaldo.zip` desde [Releases](../../releases/latest), descomprímelo y mueve `Respaldo.app` a Aplicaciones.
-2. La app **no está notarizada por Apple**, así que macOS la bloquea la primera vez. Intenta abrirla, ve a
-   **Ajustes del Sistema → Privacidad y seguridad** y pulsa **Abrir igualmente**.
+2. Ábrela. La app está firmada y **notarizada por Apple**; macOS solo te pide confirmación la primera vez.
 
 Si prefieres no confiar en un binario, compílala tú.
 

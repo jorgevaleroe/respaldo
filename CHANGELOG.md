@@ -1,14 +1,18 @@
 # Changelog · Cambios
 
-## 0.2.4 · sin publicar
+## 0.2.4 · 2026-12-23
 
 **English**
 - Backups stored only in iCloud are now fully downloaded before being read. A slow download no longer makes restore or the weekly check fail as if the backup were damaged.
 - Clear messages when iCloud does not respond or there is not enough space to download the backup.
+- The app is now signed with a Developer ID and notarized by Apple: no more "Open Anyway".
 
 **Español**
 - Las copias que solo están en iCloud se descargan enteras antes de leerlas. Una descarga lenta ya no hace fallar la restauración ni la prueba semanal como si la copia estuviera dañada.
 - Mensajes claros cuando iCloud no responde o no hay sitio para descargar la copia.
+- La app ya va firmada con Developer ID y notarizada por Apple: se acabó el «Abrir igualmente».
+
+**Updating · Al actualizar:** macOS may ask again for Keychain access because the signature changed: choose Always Allow. · macOS puede volver a pedir permiso para el Llavero porque ha cambiado la firma: pulsa Permitir siempre.
 
 ## 0.2.3 · 2026-12-22
 

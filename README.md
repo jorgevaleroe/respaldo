@@ -53,8 +53,7 @@
 Requires **macOS 15 (Sequoia) or later**, Apple Silicon or Intel.
 
 1. Download `Respaldo.zip` from [Releases](../../releases/latest), unzip it and move `Respaldo.app` to Applications.
-2. The app is **not notarized by Apple**, so macOS blocks it the first time. Try to open it, then go to
-   **System Settings → Privacy & Security** and click **Open Anyway**.
+2. Open it. The app is signed and **notarized by Apple**; macOS only asks you to confirm the first time.
 
 If you would rather not trust a binary, build it yourself.
 

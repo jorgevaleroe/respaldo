@@ -6,8 +6,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-VERSION="${VERSION:-0.2.4}"
-BUILD="${BUILD:-6}"
+VERSION="${VERSION:-0.2.5}"
+BUILD="${BUILD:-7}"
 swift build -c release --arch arm64 --arch x86_64
 BIN=$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)/Respaldo
 

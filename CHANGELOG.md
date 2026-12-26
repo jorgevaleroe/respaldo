@@ -1,5 +1,17 @@
 # Changelog · Cambios
 
+## 0.2.5 · 2026-12-26
+
+**English**
+- When macOS denies access to the saved encryption password, Respaldo now says so and tells you what to do, instead of claiming the password is missing.
+- If you deny the first Keychain request, the second one no longer appears in the same attempt.
+
+**Español**
+- Cuando macOS no da acceso a la contraseña de cifrado guardada, Respaldo lo dice y explica qué hacer, en vez de asegurar que falta la contraseña.
+- Si deniegas la primera petición del Llavero, ya no aparece la segunda en ese mismo intento.
+
+**Updating · Al actualizar:** if you come from 0.2.3 or earlier, or macOS keeps asking for Keychain access, click Copy Now, type your Mac login password (not the Respaldo one) and choose Always Allow in both requests. Do not delete the Keychain items: your recovery key is there. · Si vienes de la 0.2.3 o anterior, o macOS no para de pedir acceso al Llavero, pulsa Copiar ahora, escribe la contraseña de inicio de sesión del Mac (no la de Respaldo) y elige Permitir siempre en las dos peticiones. No borres las entradas del Llavero: ahí está tu clave de recuperación.
+
 ## 0.2.4 · 2026-12-23
 
 **English**

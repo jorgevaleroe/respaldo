@@ -260,8 +260,14 @@ final class Store: ObservableObject {
         // El Llavero solo se toca si alguna ruta va cifrada, y fuera del hilo de la interfaz (puede pedir permiso).
         let needsSecrets = ids.contains { binding(for: $0)?.encrypt == true }
         let (password, recovery): (String?, String?) = needsSecrets
-            ? await Task.detached { (Keychain.get(), Keychain.get(Keychain.recoveryAccount)) }.value
+            ? await Task.detached {
+                // Si se deniega la primera lectura no se pide la segunda: sin contraseña no hay copia cifrada.
+                guard let p = Keychain.get() else { return (nil, nil) }
+                return (p, Keychain.get(Keychain.recoveryAccount))
+            }.value
             : (nil, nil)
+        // Guardada pero ilegible (permiso denegado, o la app cambió de firma) no es lo mismo que no tenerla.
+        let passwordBlocked = needsSecrets && password == nil && Keychain.exists()
 
         for id in ids {
             if stopQueue { break }
@@ -272,6 +278,10 @@ final class Store: ObservableObject {
             }
             if settings.sharesFolderWithEarlierRoute(id) {
                 finish(id, BackupResult(outcome: .failed, message: "Otra carpeta ya se llama «\(route.name)»: cambia el nombre en Ajustes → Rutas"), reason: nil)
+                continue
+            }
+            if route.encrypt && passwordBlocked {
+                finish(id, BackupResult(outcome: .failed, message: "macOS no ha dado acceso a la contraseña guardada. Pulsa Copiar ahora y elige «Permitir siempre»"), reason: nil)
                 continue
             }
             // Sin la clave de recuperación la copia solo se abriría con la contraseña: mejor no hacerla y decirlo.
